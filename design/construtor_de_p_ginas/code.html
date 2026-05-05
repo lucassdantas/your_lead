@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#dae2fd",
+                    "surface-container": "#e5eeff",
+                    "on-secondary-fixed": "#131b2e",
+                    "background": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#565e74",
+                    "on-secondary": "#ffffff",
+                    "outline": "#737686",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed-dim": "#d2bbff",
+                    "primary-fixed": "#dbe1ff",
+                    "on-tertiary-container": "#f7edff",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#6a1edb",
+                    "primary": "#004ac6",
+                    "tertiary-fixed": "#eaddff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#25005a",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary-container": "#5c647a",
+                    "surface": "#f8f9ff",
+                    "on-background": "#0b1c30",
+                    "inverse-surface": "#213145",
+                    "inverse-primary": "#b4c5ff",
+                    "on-surface-variant": "#434655",
+                    "secondary-fixed": "#dae2fd",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "outline-variant": "#c3c6d7",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#5a00c6",
+                    "tertiary-container": "#8343f4",
+                    "on-primary-container": "#eeefff",
+                    "on-surface": "#0b1c30",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#2563eb",
+                    "surface-tint": "#0053db",
+                    "surface-container-high": "#dce9ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed": "#00174b",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary-fixed-variant": "#003ea8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sidebar-width": "280px",
+                    "margin-page": "40px",
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "h1": ["Inter"],
+                    "h2": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "mono-label": ["Space Grotesk"],
+                    "h3": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h2": ["30px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "mono-label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .canvas-shadow { box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background overflow-hidden h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-white/80 backdrop-blur-md fixed top-0 w-full z-50 border-b border-slate-200 shadow-sm">
+<div class="flex justify-between items-center h-14 px-6 max-w-[1440px] mx-auto">
+<!-- Brand & Breadcrumb -->
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-slate-900">InLead</span>
+<div class="h-4 w-px bg-slate-300"></div>
+<nav class="flex items-center gap-6 font-inter text-sm font-medium tracking-tight">
+<span class="text-slate-500 hover:text-slate-900 transition-colors cursor-pointer active:opacity-80">Dashboard</span>
+<span class="text-slate-500 hover:text-slate-900 transition-colors cursor-pointer active:opacity-80">Leads</span>
+<span class="text-blue-600 border-b-2 border-blue-600 pb-1 cursor-pointer active:opacity-80">Pages</span>
+<span class="text-slate-500 hover:text-slate-900 transition-colors cursor-pointer active:opacity-80">Settings</span>
+</nav>
+</div>
+<!-- Page Title -->
+<div class="hidden lg:flex items-center gap-2">
+<span class="text-slate-400 material-symbols-outlined text-[20px]" data-icon="description">description</span>
+<span class="font-mono-label text-mono-label uppercase text-slate-600">Product Launch v2.4</span>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition-colors text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+                    Preview
+                </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 transition-colors text-label-sm font-label-sm">
+                    Save Draft
+                </button>
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-primary-container text-white hover:opacity-90 transition-colors text-label-sm font-label-sm">
+                    Publish
+                </button>
+<div class="h-8 w-px bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-1 hover:bg-slate-100 rounded" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-1 hover:bg-slate-100 rounded" data-icon="help">help</span>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-slate-200" data-alt="A professional headshot of a creative technologist with short hair, wearing a minimalist black turtleneck against a soft grey background. The lighting is crisp and studio-quality, emphasizing a modern professional aesthetic that aligns with a high-end SaaS platform interface. The expression is confident and friendly, perfectly suitable for a workspace profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbxjeU0s3llW0x_I2egINd2PIuMRM8eH0Y1a7IBh5F4mJfY_WYHxKg_dLiQ72zN4nJGZGM99IGo0QxQBxidY2C4hOVvUyfNEkMgdE7LVl0anwXuCpnsY4ewUVPiLDs38-_oBL1INITFnGgvr-H1B7yO6VRv4LKs8i1UHrHmmzHWk8erEaex0yK-W3OlmRLGOIvAjVfkzHNyDEnMw3pQ3CUEVVuANlI1-V7CeUI405E7IKm0-WkLjuo94rOCPH5pOEVkHu7BD9DxY4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex flex-1 pt-14 h-full overflow-hidden">
+<!-- Left Sidebar: Elements -->
+<aside class="fixed left-0 top-14 h-[calc(100vh-3.5rem)] w-64 border-r border-slate-200 bg-slate-50 flex flex-col z-40">
+<div class="px-4 py-4 border-b border-slate-200 bg-white">
+<div class="flex items-center gap-2 mb-4">
+<span class="font-mono-label text-mono-label uppercase text-slate-500">Editor Toolbox</span>
+</div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-[18px]" data-icon="search">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-slate-100 border-none rounded-lg text-label-sm focus:ring-2 focus:ring-primary text-slate-900" placeholder="Find components..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-6">
+<!-- Elements Section -->
+<div>
+<h4 class="font-mono-label text-mono-label uppercase text-slate-400 mb-3">Basic Elements</h4>
+<div class="grid grid-cols-2 gap-2">
+<div class="group flex flex-col items-center justify-center p-3 rounded-xl border border-slate-200 bg-white hover:border-primary hover:text-primary transition-all cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined mb-1" data-icon="title">title</span>
+<span class="text-[11px] font-medium">Text</span>
+</div>
+<div class="group flex flex-col items-center justify-center p-3 rounded-xl border border-slate-200 bg-white hover:border-primary hover:text-primary transition-all cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined mb-1" data-icon="image">image</span>
+<span class="text-[11px] font-medium">Image</span>
+</div>
+<div class="group flex flex-col items-center justify-center p-3 rounded-xl border border-slate-200 bg-white hover:border-primary hover:text-primary transition-all cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined mb-1" data-icon="smart_button">smart_button</span>
+<span class="text-[11px] font-medium">Button</span>
+</div>
+<div class="group flex flex-col items-center justify-center p-3 rounded-xl border border-slate-200 bg-white hover:border-primary hover:text-primary transition-all cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined mb-1" data-icon="list_alt">list_alt</span>
+<span class="text-[11px] font-medium">Form</span>
+</div>
+<div class="group flex flex-col items-center justify-center p-3 rounded-xl border border-slate-200 bg-white hover:border-primary hover:text-primary transition-all cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined mb-1" data-icon="videocam">videocam</span>
+<span class="text-[11px] font-medium">Video</span>
+</div>
+<div class="group flex flex-col items-center justify-center p-3 rounded-xl border border-slate-200 bg-white hover:border-primary hover:text-primary transition-all cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined mb-1" data-icon="space_dashboard">space_dashboard</span>
+<span class="text-[11px] font-medium">Section</span>
+</div>
+</div>
+</div>
+<!-- Advanced Section -->
+<div>
+<h4 class="font-mono-label text-mono-label uppercase text-slate-400 mb-3">Integrations</h4>
+<div class="space-y-2">
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 transition-all cursor-pointer">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span>
+</div>
+<span class="text-label-sm">Newsletter</span>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 transition-all cursor-pointer">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="shopping_cart">shopping_cart</span>
+</div>
+<span class="text-label-sm">Checkout</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Section -->
+<div class="p-4 border-t border-slate-200 bg-white">
+<div class="bg-primary-container/10 rounded-xl p-4">
+<p class="text-[11px] text-primary font-bold mb-1">PRO TIP</p>
+<p class="text-[12px] text-slate-600 leading-tight">Press <kbd class="px-1 py-0.5 bg-white border border-slate-200 rounded text-[10px]">Cmd + K</kbd> to quickly search for any component.</p>
+</div>
+</div>
+</aside>
+<!-- Central Canvas -->
+<section class="flex-1 ml-64 mr-64 bg-slate-100 overflow-y-auto p-12 flex justify-center">
+<div class="w-full max-w-[1000px] h-fit min-h-[1200px] bg-white canvas-shadow relative ring-2 ring-transparent transition-all">
+<!-- Mock Page Content -->
+<header class="h-20 px-12 flex items-center justify-between border-b border-slate-50">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white font-bold">L</div>
+<nav class="flex gap-8 text-sm text-slate-400 font-medium">
+<span>Solutions</span>
+<span>Pricing</span>
+<span>About</span>
+</nav>
+</header>
+<div class="px-24 py-32 text-center group relative cursor-pointer outline-none">
+<!-- Hover Effect Box -->
+<div class="absolute inset-0 border-2 border-primary opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity">
+<div class="absolute -top-3 -left-3 w-6 h-6 bg-white border-2 border-primary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-primary" data-icon="drag_indicator">drag_indicator</span>
+</div>
+</div>
+<h1 class="font-h1 text-h1 text-on-background mb-8">Revolutionize your lead capture experience.</h1>
+<p class="font-body-lg text-body-lg text-slate-500 max-w-2xl mx-auto mb-12">Create high-converting landing pages in minutes with our advanced visual builder and real-time analytics.</p>
+<div class="flex gap-4 justify-center">
+<button class="px-8 py-4 bg-primary-container text-white rounded-full font-semibold shadow-lg shadow-primary/20">Get Started Free</button>
+<button class="px-8 py-4 border border-slate-200 text-slate-900 rounded-full font-semibold hover:bg-slate-50">View Demo</button>
+</div>
+</div>
+<div class="px-12 py-16 grid grid-cols-3 gap-8">
+<div class="p-8 rounded-3xl bg-surface-container-low border border-slate-100 group relative cursor-pointer">
+<div class="absolute inset-0 border-2 border-primary opacity-0 group-hover:opacity-100 pointer-events-none rounded-3xl transition-opacity"></div>
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="bolt">bolt</span>
+<h3 class="font-h3 text-h3 mb-4">Fast Setup</h3>
+<p class="text-slate-500">Go live in seconds with pre-built professional templates.</p>
+</div>
+<div class="p-8 rounded-3xl bg-surface-container-low border border-slate-100">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="bar_chart">bar_chart</span>
+<h3 class="font-h3 text-h3 mb-4">Deep Insights</h3>
+<p class="text-slate-500">Monitor every interaction with built-in heatmaps and events.</p>
+</div>
+<div class="p-8 rounded-3xl bg-surface-container-low border border-slate-100">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="security">security</span>
+<h3 class="font-h3 text-h3 mb-4">Secure Flow</h3>
+<p class="text-slate-500">GDPR-compliant data handling for enterprise confidence.</p>
+</div>
+</div>
+<!-- Canvas Guidelines overlay -->
+<div class="absolute inset-x-0 top-0 bottom-0 pointer-events-none border-x border-dashed border-slate-200"></div>
+</div>
+</section>
+<!-- Right Sidebar: Properties -->
+<aside class="fixed right-0 top-14 h-[calc(100vh-3.5rem)] w-64 border-l border-slate-200 bg-white z-40 flex flex-col">
+<div class="flex border-b border-slate-200">
+<button class="flex-1 py-3 text-[11px] font-mono-label uppercase text-primary border-b-2 border-primary bg-primary-container/5">Styling</button>
+<button class="flex-1 py-3 text-[11px] font-mono-label uppercase text-slate-500 hover:text-slate-900 transition-colors">Settings</button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-8">
+<!-- Section Header -->
+<div>
+<h4 class="font-mono-label text-mono-label uppercase text-slate-400 mb-4">Active Element: Heading</h4>
+<div class="flex gap-2 mb-6">
+<button class="p-2 rounded bg-slate-100 hover:bg-slate-200 flex-1 flex justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="align_horizontal_left">align_horizontal_left</span>
+</button>
+<button class="p-2 rounded bg-primary-container text-white flex-1 flex justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="align_horizontal_center">align_horizontal_center</span>
+</button>
+<button class="p-2 rounded bg-slate-100 hover:bg-slate-200 flex-1 flex justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="align_horizontal_right">align_horizontal_right</span>
+</button>
+</div>
+</div>
+<!-- Typography -->
+<div class="space-y-4">
+<h4 class="font-mono-label text-mono-label uppercase text-slate-900">Typography</h4>
+<div class="space-y-3">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-[10px] uppercase text-slate-400 block mb-1">Font Size</label>
+<div class="flex items-center bg-slate-50 rounded border border-slate-200 px-2 py-1">
+<input class="w-full bg-transparent border-none text-[12px] p-0 focus:ring-0" type="number" value="48"/>
+<span class="text-[10px] text-slate-400">PX</span>
+</div>
+</div>
+<div>
+<label class="text-[10px] uppercase text-slate-400 block mb-1">Weight</label>
+<select class="w-full bg-slate-50 border-slate-200 rounded text-[12px] py-1 focus:ring-primary">
+<option>Regular</option>
+<option>Medium</option>
+<option selected="">Bold</option>
+</select>
+</div>
+</div>
+<div>
+<label class="text-[10px] uppercase text-slate-400 block mb-1">Color</label>
+<div class="flex items-center gap-2 p-1 bg-slate-50 border border-slate-200 rounded">
+<div class="w-6 h-6 rounded bg-on-background"></div>
+<span class="text-[12px] text-slate-600 flex-1">#0B1C30</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400" data-icon="colorize">colorize</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacing -->
+<div class="space-y-4">
+<h4 class="font-mono-label text-mono-label uppercase text-slate-900">Spacing</h4>
+<div class="p-6 bg-slate-50 border border-slate-200 rounded-lg relative">
+<div class="absolute top-1 left-1/2 -translate-x-1/2 text-[9px] text-slate-300">MARGIN</div>
+<div class="border border-slate-200 bg-white p-6 relative flex items-center justify-center">
+<div class="absolute top-1 left-1/2 -translate-x-1/2 text-[9px] text-slate-300">PADDING</div>
+<div class="w-4 h-4 bg-primary-container/20 rounded-sm"></div>
+<!-- Spacing Inputs -->
+<input class="absolute top-1 left-1/2 -translate-x-1/2 w-6 text-center text-[10px] border-none p-0 bg-transparent focus:ring-0" type="text" value="32"/>
+<input class="absolute bottom-1 left-1/2 -translate-x-1/2 w-6 text-center text-[10px] border-none p-0 bg-transparent focus:ring-0" type="text" value="32"/>
+</div>
+</div>
+</div>
+<!-- Effects -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h4 class="font-mono-label text-mono-label uppercase text-slate-900">Effects</h4>
+<span class="material-symbols-outlined text-[18px] text-slate-400 cursor-pointer" data-icon="add_circle">add_circle</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-slate-50 border border-slate-200">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-slate-400" data-icon="layers">layers</span>
+<span class="text-[12px]">Box Shadow</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-slate-400" data-icon="visibility">visibility</span>
+</div>
+</div>
+</div>
+<!-- Context Footer -->
+<div class="p-4 border-t border-slate-200 flex justify-between">
+<button class="p-2 text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="undo">undo</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="redo">redo</span>
+</button>
+</div>
+</aside>
+</main>
+<!-- Layer Navigator (Floating Component) -->
+<div class="fixed bottom-6 left-[280px] bg-white border border-slate-200 shadow-xl rounded-2xl flex items-center gap-1 p-1 z-50">
+<div class="px-3 py-1.5 flex items-center gap-2 border-r border-slate-100">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="desktop_windows">desktop_windows</span>
+<span class="text-[12px] font-medium">1024px</span>
+</div>
+<div class="flex gap-1 p-1">
+<button class="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+<span class="material-symbols-outlined text-[18px]" data-icon="tablet_mac">tablet_mac</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400">
+<span class="material-symbols-outlined text-[18px]" data-icon="smartphone">smartphone</span>
+</button>
+</div>
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<div class="flex gap-2 pr-3">
+<span class="material-symbols-outlined text-slate-400 text-[18px]" data-icon="zoom_in">zoom_in</span>
+<span class="text-[12px] font-medium text-slate-600">85%</span>
+</div>
+</div>
+</body></html>
