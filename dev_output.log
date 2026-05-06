@@ -1,0 +1,23 @@
+
+> your-lead@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.1.7
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.2:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.2s
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 5.2s (693 modules)
+ GET /dashboard 200 in 5756ms
+ ○ Compiling /leads ...
+ ✓ Compiled /leads in 702ms (716 modules)
+ GET /dashboard 200 in 187ms
+ GET /leads 200 in 929ms
+ ○ Compiling /builder/[id] ...
+ ✓ Compiled /builder/[id] in 598ms (757 modules)
+ GET /builder/1 200 in 2368ms
+ ✓ Compiled /pages/[id]/settings in 363ms (770 modules)
+ GET /pages/1/settings 200 in 1301ms
+ ✓ Compiled in 659ms (725 modules)
