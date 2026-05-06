@@ -19,6 +19,7 @@ export function Canvas({ elements, onSelect, selectedId }: CanvasProps) {
   return (
     <div
       ref={setNodeRef}
+      id="canvas"
       className={cn(
         "w-full max-w-[1000px] h-fit min-h-[1200px] bg-white shadow-2xl relative transition-all p-12 space-y-4",
         isOver && "ring-2 ring-primary ring-inset"
@@ -29,6 +30,7 @@ export function Canvas({ elements, onSelect, selectedId }: CanvasProps) {
         return (
           <div
             key={el.id}
+            data-element-id={el.id}
             onClick={(e) => {
               e.stopPropagation()
               onSelect(el.id)
@@ -38,7 +40,7 @@ export function Canvas({ elements, onSelect, selectedId }: CanvasProps) {
               selectedId === el.id ? "ring-2 ring-primary" : "hover:ring-1 hover:ring-primary/50"
             )}
           >
-            {widget ? widget.render(el) : <div>Unknown widget: {el.type}</div>}
+            {widget ? widget.render(el, false) : <div>Unknown widget: {el.type}</div>}
           </div>
         )
       })}

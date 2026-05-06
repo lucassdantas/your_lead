@@ -28,7 +28,7 @@ export default function PublicPage() {
            const widget = widgetDefinitions[el.type as keyof typeof widgetDefinitions]
            return (
              <div key={el.id}>
-               {widget ? widget.render(el) : <div>Unknown widget</div>}
+               {widget ? widget.render(el, true) : <div>Unknown widget</div>}
              </div>
            )
         })}

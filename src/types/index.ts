@@ -1,8 +1,9 @@
 export interface PageElement {
   id: string;
-  type: 'text' | 'image' | 'button' | 'form' | 'video' | 'section';
+  type: string;
   content: string;
   styles: Record<string, any>;
+  settings?: Record<string, any>;
 }
 
 export interface Page {

@@ -11,7 +11,7 @@ import { widgetDefinitions, WidgetType } from '@/components/builder/widgets'
 import {
   Type, Image as ImageIcon, Layout, FormInput,
   Video, Eye, MousePointer2, Monitor, Tablet, Smartphone,
-  Settings as SettingsIcon, Download, ExternalLink
+  Settings as SettingsIcon, Download, ExternalLink, Minus, Share2
 } from 'lucide-react'
 import { PageElement, Page } from '@/types'
 import { cn } from '@/lib/utils'
@@ -20,7 +20,7 @@ import Link from 'next/link'
 export default function BuilderPage() {
   const params = useParams()
   const router = useRouter()
-  const { pages, updatePage, addPage, deleteElement } = useStore()
+  const { pages, updatePage, addPage, deleteElement, duplicateElement } = useStore()
 
   const currentPage = pages.find(p => p.id === params.id)
   const [selectedId, setSelectedId] = useState<string | undefined>()
@@ -76,7 +76,8 @@ export default function BuilderPage() {
           id: Math.random().toString(36).substring(2, 11),
           type,
           content: widget.defaultContent,
-          styles: widget.defaultStyles
+          styles: { ...widget.defaultStyles },
+          settings: widget.defaultSettings ? { ...widget.defaultSettings } : undefined
         }
 
         updatePage(currentPage.id, {
@@ -99,6 +100,11 @@ export default function BuilderPage() {
     if (!selectedId) return
     deleteElement(currentPage.id, selectedId)
     setSelectedId(undefined)
+  }
+
+  const handleDuplicateElement = () => {
+    if (!selectedId) return
+    duplicateElement(currentPage.id, selectedId)
   }
 
   const exportCode = () => {
@@ -207,13 +213,20 @@ export default function BuilderPage() {
           {/* Left Toolbox */}
           <aside className="w-64 border-r border-slate-200 bg-slate-50 flex flex-col overflow-y-auto p-4 space-y-6">
             <div>
-              <h4 className="text-[10px] font-bold uppercase text-slate-400 mb-3 tracking-widest font-mono-label">Editor Toolbox</h4>
+              <h4 className="text-[10px] font-bold uppercase text-slate-400 mb-3 tracking-widest font-mono-label">Elements</h4>
               <div className="grid grid-cols-2 gap-2">
                 <DraggableElement id="text" type="text" label="Text" icon={<Type className="w-5 h-5" />} />
                 <DraggableElement id="image" type="image" label="Image" icon={<ImageIcon className="w-5 h-5" />} />
                 <DraggableElement id="button" type="button" label="Button" icon={<MousePointer2 className="w-5 h-5" />} />
+                <DraggableElement id="divider" type="divider" label="Divider" icon={<Minus className="w-5 h-5" />} />
+              </div>
+            </div>
+            <div>
+              <h4 className="text-[10px] font-bold uppercase text-slate-400 mb-3 tracking-widest font-mono-label">Interactive</h4>
+              <div className="grid grid-cols-2 gap-2">
                 <DraggableElement id="form" type="form" label="Form" icon={<FormInput className="w-5 h-5" />} />
                 <DraggableElement id="video" type="video" label="Video" icon={<Video className="w-5 h-5" />} />
+                <DraggableElement id="social" type="social" label="Social" icon={<Share2 className="w-5 h-5" />} />
                 <DraggableElement id="section" type="section" label="Section" icon={<Layout className="w-5 h-5" />} />
               </div>
             </div>
@@ -226,25 +239,19 @@ export default function BuilderPage() {
 
           {/* Right Sidebar */}
           <aside className="w-64 border-l border-slate-200 bg-white flex flex-col">
-            <div className="flex border-b border-slate-200">
-              <button className="flex-1 py-3 text-[10px] font-bold uppercase text-primary border-b-2 border-primary bg-primary/5">Styling</button>
-              <button className="flex-1 py-3 text-[10px] font-bold uppercase text-slate-500 hover:text-slate-900">Settings</button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-4">
-              {selectedElement ? (
-                <PropertyEditor
-                  element={selectedElement}
-                  onUpdate={handleUpdateElement}
-                  onDelete={handleDeleteElement}
-                />
-              ) : (
-                <div className="h-full flex flex-col items-center justify-center text-center text-slate-400 p-4">
-                  <MousePointer2 className="w-8 h-8 mb-2 opacity-20" />
-                  <p className="text-xs">Select an element on the canvas to edit its properties.</p>
-                </div>
-              )}
-            </div>
+            {selectedElement ? (
+              <PropertyEditor
+                element={selectedElement}
+                onUpdate={handleUpdateElement}
+                onDelete={handleDeleteElement}
+                onDuplicate={handleDuplicateElement}
+              />
+            ) : (
+              <div className="h-full flex flex-col items-center justify-center text-center text-slate-400 p-4">
+                <MousePointer2 className="w-8 h-8 mb-2 opacity-20" />
+                <p className="text-xs font-inter">Select an element on the canvas to edit its properties.</p>
+              </div>
+            )}
           </aside>
         </div>
 
@@ -271,7 +278,7 @@ export default function BuilderPage() {
         <DragOverlay>
           {activeId ? (
             <div className="bg-white border-2 border-primary rounded-xl p-3 shadow-2xl flex flex-col items-center gap-1">
-               <span className="text-[11px] font-medium text-primary">Adding Element...</span>
+               <span className="text-[11px] font-medium text-primary uppercase font-bold tracking-tighter">Adding...</span>
             </div>
           ) : null}
         </DragOverlay>

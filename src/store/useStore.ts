@@ -10,6 +10,7 @@ interface AppState {
   addLead: (lead: Lead) => void;
   updateElement: (pageId: string, elementId: string, updates: Partial<PageElement>) => void;
   deleteElement: (pageId: string, elementId: string) => void;
+  duplicateElement: (pageId: string, elementId: string) => void;
 }
 
 export const useStore = create<AppState>((set) => ({
@@ -39,7 +40,8 @@ export const useStore = create<AppState>((set) => ({
           id: 'e3',
           type: 'button',
           content: 'Get Started Free',
-          styles: { backgroundColor: '#2563EB', color: '#FFFFFF', padding: '16px 32px', borderRadius: '9999px', display: 'block', margin: '0 auto' }
+          styles: { backgroundColor: '#2563EB', color: '#FFFFFF', padding: '16px 32px', borderRadius: '9999px', display: 'block', margin: '0 auto', fontWeight: '600' },
+          settings: { url: 'https://github.com' }
         }
       ]
     },
@@ -95,5 +97,17 @@ export const useStore = create<AppState>((set) => ({
         ? { ...p, elements: p.elements.filter((e) => e.id !== elementId) }
         : p
     )
+  })),
+  duplicateElement: (pageId, elementId) => set((state) => ({
+    pages: state.pages.map((p) => {
+      if (p.id !== pageId) return p;
+      const element = p.elements.find(e => e.id === elementId);
+      if (!element) return p;
+      const newElement = { ...element, id: Math.random().toString(36).substring(2, 11) };
+      const index = p.elements.indexOf(element);
+      const newElements = [...p.elements];
+      newElements.splice(index + 1, 0, newElement);
+      return { ...p, elements: newElements };
+    })
   })),
 }));
