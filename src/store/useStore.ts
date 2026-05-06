@@ -9,6 +9,7 @@ interface AppState {
   deletePage: (id: string) => void;
   addLead: (lead: Lead) => void;
   updateElement: (pageId: string, elementId: string, updates: Partial<PageElement>) => void;
+  deleteElement: (pageId: string, elementId: string) => void;
 }
 
 export const useStore = create<AppState>((set) => ({
@@ -38,7 +39,7 @@ export const useStore = create<AppState>((set) => ({
           id: 'e3',
           type: 'button',
           content: 'Get Started Free',
-          styles: { backgroundColor: '#2563EB', color: '#FFFFFF', padding: '16px 32px', borderRadius: '9999px' }
+          styles: { backgroundColor: '#2563EB', color: '#FFFFFF', padding: '16px 32px', borderRadius: '9999px', display: 'block', margin: '0 auto' }
         }
       ]
     },
@@ -71,7 +72,9 @@ export const useStore = create<AppState>((set) => ({
       status: 'NEW'
     }
   ],
-  addPage: (page) => set((state) => ({ pages: [...state.pages, page] })),
+  addPage: (page) => set((state) => ({
+    pages: state.pages.some(p => p.id === page.id) ? state.pages : [...state.pages, page]
+  })),
   updatePage: (id, updates) => set((state) => ({
     pages: state.pages.map((p) => (p.id === id ? { ...p, ...updates } : p))
   })),
@@ -83,6 +86,13 @@ export const useStore = create<AppState>((set) => ({
     pages: state.pages.map((p) =>
       p.id === pageId
         ? { ...p, elements: p.elements.map((e) => e.id === elementId ? { ...e, ...updates } : e) }
+        : p
+    )
+  })),
+  deleteElement: (pageId, elementId) => set((state) => ({
+    pages: state.pages.map((p) =>
+      p.id === pageId
+        ? { ...p, elements: p.elements.filter((e) => e.id !== elementId) }
         : p
     )
   })),

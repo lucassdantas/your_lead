@@ -1,25 +1,47 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { DndContext, DragOverlay, useSensor, useSensors, PointerSensor, DragEndEvent } from '@dnd-kit/core'
 import { useStore } from '@/store/useStore'
 import { DraggableElement } from '@/components/builder/DraggableElement'
 import { Canvas } from '@/components/builder/Canvas'
 import { PropertyEditor } from '@/components/builder/PropertyEditor'
+import { widgetDefinitions, WidgetType } from '@/components/builder/widgets'
 import {
   Type, Image as ImageIcon, Layout, FormInput,
-  Video, Eye, MousePointer2, Monitor, Tablet, Smartphone
+  Video, Eye, MousePointer2, Monitor, Tablet, Smartphone,
+  Settings as SettingsIcon, Download, ExternalLink
 } from 'lucide-react'
-import { PageElement } from '@/types'
+import { PageElement, Page } from '@/types'
+import { cn } from '@/lib/utils'
+import Link from 'next/link'
 
 export default function BuilderPage() {
   const params = useParams()
   const router = useRouter()
-  const { pages, updatePage } = useStore()
-  const [page, setPage] = useState(pages.find(p => p.id === params.id) || pages[0])
+  const { pages, updatePage, addPage, deleteElement } = useStore()
+
+  const currentPage = pages.find(p => p.id === params.id)
   const [selectedId, setSelectedId] = useState<string | undefined>()
   const [activeId, setActiveId] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (params.id === 'new') {
+      const newPage: Page = {
+        id: Math.random().toString(36).substring(2, 11),
+        title: 'Untitled Page',
+        slug: 'untitled-' + Math.random().toString(36).substring(2, 7),
+        status: 'Draft',
+        lastUpdated: 'Just now',
+        views: 0,
+        leads: 0,
+        elements: []
+      }
+      addPage(newPage)
+      router.replace(`/builder/${newPage.id}`)
+    }
+  }, [params.id, addPage, router])
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -29,47 +51,101 @@ export default function BuilderPage() {
     })
   )
 
+  if (!currentPage && params.id !== 'new') {
+    return (
+      <div className="h-screen flex flex-col items-center justify-center gap-4">
+        <p className="text-slate-500 font-inter">Page not found</p>
+        <button onClick={() => router.push('/dashboard')} className="text-primary font-bold hover:underline font-inter">
+          Back to Dashboard
+        </button>
+      </div>
+    )
+  }
+
+  if (!currentPage) return null
+
   const handleDragEnd = (event: DragEndEvent) => {
     const { over, active } = event
 
     if (over && over.id === 'canvas') {
-      const type = active.data.current?.type
-      const newElement: PageElement = {
-        id: Math.random().toString(36).substr(2, 9),
-        type,
-        content: type === 'text' ? 'New Text Element' :
-                 type === 'button' ? 'Click Me' : '',
-        styles: type === 'text' ? { fontSize: '24px', color: '#0B1C30', padding: '10px' } :
-                type === 'button' ? { backgroundColor: '#004ac6', color: '#FFFFFF', padding: '12px 24px', borderRadius: '8px' } : { padding: '10px' }
-      }
+      const type = active.data.current?.type as WidgetType
+      const widget = widgetDefinitions[type]
 
-      const updatedPage = { ...page, elements: [...page.elements, newElement] }
-      setPage(updatedPage)
-      updatePage(page.id, updatedPage)
+      if (widget) {
+        const newElement: PageElement = {
+          id: Math.random().toString(36).substring(2, 11),
+          type,
+          content: widget.defaultContent,
+          styles: widget.defaultStyles
+        }
+
+        updatePage(currentPage.id, {
+          elements: [...currentPage.elements, newElement]
+        })
+      }
     }
     setActiveId(null)
   }
 
   const handleUpdateElement = (updates: Partial<PageElement>) => {
     if (!selectedId) return
-    const updatedElements = page.elements.map(el =>
+    const updatedElements = currentPage.elements.map(el =>
       el.id === selectedId ? { ...el, ...updates } : el
     )
-    const updatedPage = { ...page, elements: updatedElements }
-    setPage(updatedPage)
-    updatePage(page.id, updatedPage)
+    updatePage(currentPage.id, { elements: updatedElements })
   }
 
   const handleDeleteElement = () => {
     if (!selectedId) return
-    const updatedElements = page.elements.filter(el => el.id !== selectedId)
-    const updatedPage = { ...page, elements: updatedElements }
-    setPage(updatedPage)
-    updatePage(page.id, updatedPage)
+    deleteElement(currentPage.id, selectedId)
     setSelectedId(undefined)
   }
 
-  const selectedElement = page.elements.find(e => e.id === selectedId)
+  const exportCode = () => {
+    const html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${currentPage.title}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+    .container-preview { max-width: 1000px; margin: 0 auto; padding: 48px; }
+    .widget-spacing { margin-bottom: 32px; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="container-preview">
+    ${currentPage.elements.map(el => {
+      const styleStr = Object.entries(el.styles)
+        .map(([k,v]) => `${k.replace(/[A-Z]/g, m => "-" + m.toLowerCase())}:${v}`)
+        .join(';')
+
+      if (el.type === 'text') return `<div class="widget-spacing" style="${styleStr}">${el.content}</div>`
+      if (el.type === 'button') return `<div class="widget-spacing" style="text-align:center"><button style="${styleStr}">${el.content}</button></div>`
+      if (el.type === 'form') return `
+      <div class="widget-spacing" style="${styleStr}">
+        <h4 style="font-weight:bold;margin-bottom:16px">${el.content}</h4>
+        <input style="width:100%;border:1px solid #e2e8f0;padding:8px;border-radius:8px;margin-bottom:8px" placeholder="Email" />
+        <button style="width:100%;background-color:#004ac6;color:white;padding:8px;border-radius:8px;font-weight:bold">Submit</button>
+      </div>`
+      return `<div class="widget-spacing" style="${styleStr}">${el.type} placeholder</div>`
+    }).join('\n    ')}
+  </div>
+</body>
+</html>`
+    const blob = new Blob([html], { type: 'text/html' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${currentPage.slug}.html`
+    a.click()
+  }
+
+  const selectedElement = currentPage.elements.find(e => e.id === selectedId)
 
   return (
     <DndContext
@@ -77,7 +153,7 @@ export default function BuilderPage() {
       onDragStart={(e) => setActiveId(e.active.id as string)}
       onDragEnd={handleDragEnd}
     >
-      <div className="bg-background h-screen flex flex-col overflow-hidden font-inter">
+      <div className="bg-background h-screen flex flex-col overflow-hidden font-inter" onClick={() => setSelectedId(undefined)}>
         {/* Top Header */}
         <header className="bg-white border-b border-slate-200 h-14 flex items-center justify-between px-6 z-50">
           <div className="flex items-center gap-4">
@@ -90,9 +166,34 @@ export default function BuilderPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-sm font-medium">
-              <Eye className="w-4 h-4" /> Preview
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                router.push(`/pages/${currentPage.id}/settings`)
+              }}
+              className="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors"
+              title="Page Settings"
+            >
+              <SettingsIcon className="w-5 h-5" />
             </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                exportCode()
+              }}
+              className="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors"
+              title="Export HTML"
+            >
+              <Download className="w-5 h-5" />
+            </button>
+            <div className="h-6 w-px bg-slate-200 mx-1"></div>
+            <Link
+              href={`/p/${currentPage.slug}`}
+              target="_blank"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-sm font-medium"
+            >
+              <ExternalLink className="w-4 h-4" /> Live
+            </Link>
             <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-sm font-medium">
               Save Draft
             </button>
@@ -120,7 +221,7 @@ export default function BuilderPage() {
 
           {/* Canvas */}
           <section className="flex-1 bg-slate-100 overflow-y-auto p-12 flex flex-col items-center">
-             <Canvas elements={page.elements} onSelect={setSelectedId} selectedId={selectedId} />
+             <Canvas elements={currentPage.elements} onSelect={setSelectedId} selectedId={selectedId} />
           </section>
 
           {/* Right Sidebar */}

@@ -21,3 +21,105 @@
  ✓ Compiled /pages/[id]/settings in 363ms (770 modules)
  GET /pages/1/settings 200 in 1301ms
  ✓ Compiled in 659ms (725 modules)
+ ✓ Compiled in 4.9s (376 modules)
+ ✓ Compiled in 548ms (376 modules)
+ ✓ Compiled in 1394ms (727 modules)
+ ⨯ ./src/components/builder/widgets/index.tsx
+Error: Failed to read source code from /app/src/components/builder/widgets/index.tsx
+
+Caused by:
+    No such file or directory (os error 2)
+
+Import trace for requested module:
+./src/components/builder/widgets/index.tsx
+./src/components/builder/Canvas.tsx
+./src/app/builder/[id]/page.tsx
+ ⨯ ./src/components/builder/widgets/index.tsx
+Error: Failed to read source code from /app/src/components/builder/widgets/index.tsx
+
+Caused by:
+    No such file or directory (os error 2)
+
+Import trace for requested module:
+./src/components/builder/widgets/index.tsx
+./src/components/builder/Canvas.tsx
+./src/app/builder/[id]/page.tsx
+ ⨯ ./src/components/builder/widgets/index.tsx
+Error: Failed to read source code from /app/src/components/builder/widgets/index.tsx
+
+Caused by:
+    No such file or directory (os error 2)
+
+Import trace for requested module:
+./src/components/builder/widgets/index.tsx
+./src/components/builder/Canvas.tsx
+./src/app/builder/[id]/page.tsx
+ ⨯ ./src/components/builder/widgets/index.tsx
+Error: Failed to read source code from /app/src/components/builder/widgets/index.tsx
+
+Caused by:
+    No such file or directory (os error 2)
+
+Import trace for requested module:
+./src/components/builder/widgets/index.tsx
+./src/components/builder/Canvas.tsx
+./src/app/builder/[id]/page.tsx
+ ✓ Compiled in 2.4s (731 modules)
+ ✓ Compiled in 2.1s (731 modules)
+ ✓ Compiled in 551ms (731 modules)
+ ✓ Compiled in 656ms (378 modules)
+ ✓ Compiled in 201ms (378 modules)
+ ✓ Compiled in 125ms (378 modules)
+ ✓ Compiled in 1411ms (743 modules)
+ ✓ Compiled /dashboard in 484ms (382 modules)
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 611ms (750 modules)
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 2.2s (992 modules)
+ GET /dashboard 404 in 3757ms
+ ○ Compiling /leads ...
+ ✓ Compiled /leads in 586ms (448 modules)
+ GET /leads 200 in 914ms
+ GET /_next/static/css/app/layout.css?v=1778030020099 404 in 98ms
+ GET /_next/static/chunks/main-app.js?v=1778030020099 404 in 74ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 74ms
+ GET /_next/static/chunks/app/leads/page.js 404 in 74ms
+ GET /builder/1 200 in 153ms
+ GET /_next/static/css/app/layout.css?v=1778030022590 404 in 58ms
+ GET /_next/static/chunks/main-app.js?v=1778030022590 404 in 92ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 91ms
+ GET /_next/static/chunks/app/builder/%5Bid%5D/page.js 404 in 86ms
+ ⨯ Failed to generate static paths for /builder/[id]:
+[Error: Cannot find module './vendor-chunks/tailwind-merge.js'
+Require stack:
+- /app/.next/server/webpack-runtime.js
+- /app/.next/server/app/builder/[id]/page.js
+- /app/node_modules/next/dist/server/require.js
+- /app/node_modules/next/dist/server/load-components.js
+- /app/node_modules/next/dist/build/utils.js
+- /app/node_modules/next/dist/server/dev/static-paths-worker.js
+- /app/node_modules/next/dist/compiled/jest-worker/processChild.js] {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array]
+}
+ ✓ Compiled /pages/[id]/settings in 250ms (456 modules)
+ GET /pages/1/settings 200 in 461ms
+ GET /_next/static/css/app/layout.css?v=1778030026384 404 in 43ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 95ms
+ GET /_next/static/chunks/app/pages/%5Bid%5D/settings/page.js 404 in 95ms
+ GET /_next/static/chunks/main-app.js?v=1778030026384 404 in 105ms
+ ⨯ Failed to generate static paths for /pages/[id]/settings:
+[Error: Cannot find module './vendor-chunks/tailwind-merge.js'
+Require stack:
+- /app/.next/server/webpack-runtime.js
+- /app/.next/server/app/pages/[id]/settings/page.js
+- /app/node_modules/next/dist/server/require.js
+- /app/node_modules/next/dist/server/load-components.js
+- /app/node_modules/next/dist/build/utils.js
+- /app/node_modules/next/dist/server/dev/static-paths-worker.js
+- /app/node_modules/next/dist/compiled/jest-worker/processChild.js] {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array]
+}

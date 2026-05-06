@@ -2,13 +2,13 @@
 
 import { TopNavBar } from '@/components/layout/TopNavBar'
 import { SideNavBar } from '@/components/layout/SideNavBar'
-import { useStore } from '@/store/useStore'
 import {
   Download, Plus, Search, SlidersHorizontal, MoreVertical,
   Users, BarChart3, Zap, DollarSign, Brain, TrendingUp,
   ChevronLeft, ChevronRight
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useStore } from '@/store/useStore'
 
 export default function LeadsPage() {
   const { leads } = useStore()
@@ -24,7 +24,7 @@ export default function LeadsPage() {
             {/* Page Header */}
             <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-bold text-on-background">Leads Management</h1>
+                <h1 className="text-2xl font-bold text-on-background font-inter">Leads Management</h1>
                 <p className="text-slate-500 text-sm">Monitor and manage all prospects captured across your active landing pages.</p>
               </div>
               <div className="flex items-center gap-3">
@@ -49,10 +49,10 @@ export default function LeadsPage() {
               ].map((stat, i) => (
                 <div key={i} className="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
                   <div className="flex justify-between items-start mb-2">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{stat.label}</span>
+                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono-label">{stat.label}</span>
                     <stat.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <div className="flex items-baseline gap-2">
+                  <div className="flex items-baseline gap-2 font-inter">
                     <span className="text-2xl font-bold">{stat.value}</span>
                     <span className={cn(
                       "text-[10px] font-bold px-1.5 rounded",
@@ -73,7 +73,7 @@ export default function LeadsPage() {
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
                     <input
-                      className="pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm w-full md:w-80 focus:ring-2 focus:ring-primary focus:bg-white transition-all outline-none"
+                      className="pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm w-full md:w-80 focus:ring-1 focus:ring-primary focus:bg-white transition-all outline-none"
                       placeholder="Search leads by name, email..."
                       type="text"
                     />
@@ -83,7 +83,7 @@ export default function LeadsPage() {
                   </button>
                 </div>
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-                  <span className="text-xs font-bold text-slate-500 whitespace-nowrap uppercase mr-2">Filters:</span>
+                  <span className="text-xs font-bold text-slate-500 whitespace-nowrap uppercase mr-2 font-mono-label">Filters:</span>
                   <button className="px-3 py-1 bg-blue-50 text-primary text-xs font-bold rounded-full border border-primary/10 whitespace-nowrap">All Sources</button>
                   <button className="px-3 py-1 bg-slate-50 text-slate-600 text-xs font-medium rounded-full border border-slate-200 whitespace-nowrap hover:bg-slate-100">Status: Hot</button>
                   <button className="px-3 py-1 bg-slate-50 text-slate-600 text-xs font-medium rounded-full border border-slate-200 whitespace-nowrap hover:bg-slate-100">Date: Last 7d</button>
@@ -92,10 +92,10 @@ export default function LeadsPage() {
               </div>
 
               {/* Data Table */}
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto font-inter">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-50/50 text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                    <tr className="bg-slate-50/50 text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono-label">
                       <th className="px-6 py-4 border-b border-slate-200">
                         <div className="flex items-center gap-2">
                           <input className="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" />
@@ -117,7 +117,7 @@ export default function LeadsPage() {
                             <input className="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" />
                             <div className="flex flex-col">
                               <span className="font-bold text-slate-900 text-sm">{lead.name}</span>
-                              <span className="text-[10px] text-slate-400 font-bold uppercase">ID: #{lead.id}</span>
+                              <span className="text-[10px] text-slate-400 font-bold uppercase font-mono-label">ID: #{lead.id}</span>
                             </div>
                           </div>
                         </td>
@@ -155,7 +155,7 @@ export default function LeadsPage() {
               </div>
 
               {/* Pagination */}
-              <div className="p-4 border-t border-slate-200 flex items-center justify-between bg-slate-50/30">
+              <div className="p-4 border-t border-slate-200 flex items-center justify-between bg-slate-50/30 font-inter">
                 <span className="text-xs text-slate-500">Showing <span className="font-bold text-slate-900">1-10</span> of 12,842 leads</span>
                 <div className="flex gap-1">
                   <button className="w-8 h-8 flex items-center justify-center rounded border border-slate-200 bg-white text-slate-400 disabled:opacity-50" disabled>
@@ -174,16 +174,16 @@ export default function LeadsPage() {
             </section>
 
             {/* Lead Analysis AI Section */}
-            <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 font-inter">
               <div className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
                 <div className="flex justify-between items-center mb-6">
                   <h3 className="font-bold">Capture Performance</h3>
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-primary"></span>
-                      <span className="text-[10px] text-slate-500 font-bold uppercase">Lead Count</span>
+                      <span className="text-[10px] text-slate-500 font-bold uppercase font-mono-label">Lead Count</span>
                     </div>
-                    <select className="text-[10px] font-bold bg-slate-100 rounded px-2 py-1 outline-none border-none">
+                    <select className="text-[10px] font-bold bg-slate-100 rounded px-2 py-1 outline-none border-none font-mono-label">
                       <option>Last 30 Days</option>
                       <option>Last 90 Days</option>
                     </select>

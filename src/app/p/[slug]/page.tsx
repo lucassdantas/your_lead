@@ -3,6 +3,7 @@
 import { useParams } from 'next/navigation'
 import { useStore } from '@/store/useStore'
 import { cn } from '@/lib/utils'
+import { widgetDefinitions } from '@/components/builder/widgets'
 
 export default function PublicPage() {
   const params = useParams()
@@ -11,7 +12,7 @@ export default function PublicPage() {
 
   if (!page) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="min-h-screen flex items-center justify-center bg-white font-inter">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-slate-900 mb-4">404</h1>
           <p className="text-slate-500">Page not found</p>
@@ -21,31 +22,17 @@ export default function PublicPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
-      {page.elements.map((el) => (
-        <div
-          key={el.id}
-          style={el.styles}
-          className="w-full"
-        >
-          {el.type === 'text' && (
-            <div className="whitespace-pre-wrap">{el.content}</div>
-          )}
-          {el.type === 'button' && (
-            <button
-              className="transition-opacity hover:opacity-90"
-              style={el.styles}
-            >
-              {el.content}
-            </button>
-          )}
-          {el.type === 'image' && (
-             <div className="bg-slate-100 aspect-video flex items-center justify-center text-slate-400">
-               Image Placeholder
+    <div className="min-h-screen bg-white font-inter">
+      <div className="max-w-[1000px] mx-auto p-12 space-y-8">
+        {page.elements.map((el) => {
+           const widget = widgetDefinitions[el.type as keyof typeof widgetDefinitions]
+           return (
+             <div key={el.id}>
+               {widget ? widget.render(el) : <div>Unknown widget</div>}
              </div>
-          )}
-        </div>
-      ))}
+           )
+        })}
+      </div>
     </div>
   )
 }

@@ -14,13 +14,22 @@ export default function PageSettings() {
   const params = useParams()
   const router = useRouter()
   const { pages } = useStore()
-  const page = pages.find(p => p.id === params.id) || pages[0]
+  const page = pages.find(p => p.id === params.id)
+
+  if (!page) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4">
+        <p>Page not found</p>
+        <button onClick={() => router.push('/dashboard')} className="text-primary font-bold">Back to Dashboard</button>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-background">
       <TopNavBar />
 
-      <main className="pt-20 pb-12 px-6 max-w-[1440px] mx-auto">
+      <main className="pt-20 pb-12 px-6 max-w-[1440px] mx-auto font-inter">
         <header className="mb-8">
           <div className="flex items-center gap-2 text-slate-500 mb-2">
             <button
@@ -49,7 +58,7 @@ export default function PageSettings() {
                 className={cn(
                   "flex items-center gap-3 px-4 py-3 transition-all duration-200 text-left",
                   item.active
-                    ? "bg-white border-r-2 border-primary text-primary font-bold"
+                    ? "bg-white border-r-2 border-primary text-primary font-bold shadow-sm"
                     : "text-slate-600 hover:bg-slate-100"
                 )}
               >
